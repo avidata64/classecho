@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassEcho (working title)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>ClassEcho <span class="wt">(working title)</span></h1>
+      <p class="tag">A voice-first notebook for teachers: dictate what you notice, see each child's picture of understanding.</p>
+    </div>
+    <div class="honesty" role="note">
+      <strong>Prototype.</strong> Suggestions come from visible <em>rules</em>, not an AI model. The app has no microphone or speech code: voice arrives as text dictated with Wispr Flow outside this app.
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button data-tab="class" class="active">1 · Class</button>
+    <button data-tab="observe">2 · Observe</button>
+    <button data-tab="oral">3 · Oral check</button>
+    <button data-tab="picture">4 · Student picture</button>
+    <button data-tab="rubric">5 · Rubric &amp; rules</button>
+  </nav>
+
+  <main>
+    <section id="view-class" class="view active"></section>
+    <section id="view-observe" class="view"></section>
+    <section id="view-oral" class="view"></section>
+    <section id="view-picture" class="view"></section>
+    <section id="view-rubric" class="view"></section>
+  </main>
+
+  <footer>
+    All children shown in the demo are <strong>fictional</strong>. Dictated wording can contain errors: always check it before it counts as evidence.
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

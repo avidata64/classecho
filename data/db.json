@@ -1,0 +1,47 @@
+{
+  "students": [
+    {
+      "id": "stu_mx3h49wn0vsp",
+      "name": "Raman",
+      "cls": "5",
+      "subject": "Maths",
+      "demo": false
+    }
+  ],
+  "observations": [],
+  "checks": [],
+  "config": {
+    "steps": [
+      {
+        "id": "explain",
+        "label": "Explain it",
+        "hint": "Can the child explain the idea in their own words?",
+        "enabled": true,
+        "weight": 1
+      },
+      {
+        "id": "example",
+        "label": "Give an example",
+        "hint": "Can the child come up with their own example?",
+        "enabled": true,
+        "weight": 1
+      },
+      {
+        "id": "apply",
+        "label": "Apply it",
+        "hint": "Can the child use the idea to solve something?",
+        "enabled": true,
+        "weight": 1.5
+      },
+      {
+        "id": "spot",
+        "label": "Spot the mistake",
+        "hint": "Can the child find and fix a wrong claim?",
+        "enabled": true,
+        "weight": 1.5
+      }
+    ],
+    "strictness": 2,
+    "variety": 2
+  }
+}

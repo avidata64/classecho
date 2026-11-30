@@ -1,0 +1,13 @@
+# Start with:  docker compose up
+# Then open:   http://localhost:3000
+# No .env file and no API keys are needed.
+services:
+  classecho:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - classecho-data:/data
+    restart: unless-stopped
+volumes:
+  classecho-data:

@@ -1,0 +1,12 @@
+{
+  "name": "classecho",
+  "version": "0.1.0",
+  "description": "ClassEcho (working title): a keyless, voice-first (via Wispr Flow dictation) notebook for school teachers. Hackathon prototype.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=18" }
+}

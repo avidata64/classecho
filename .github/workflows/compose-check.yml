@@ -1,0 +1,52 @@
+name: compose-check
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  compose-up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start the app with docker compose
+        run: docker compose up --build -d
+
+      - name: Wait for the app on port 3000
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/ -o page.html; then
+              echo "App answered on attempt $i"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "App did not answer on port 3000"
+          docker compose ps
+          docker compose logs
+          exit 1
+
+      - name: Check the page and the API
+        run: |
+          grep -q "ClassEcho" page.html
+          curl -fsS http://localhost:3000/api/state | grep -q '"students"'
+
+      - name: Check data survives a restart
+        run: |
+          curl -fsS -X POST http://localhost:3000/api/class/demo -H 'content-type: application/json' -d '{}'
+          docker compose restart
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:3000/api/state -o state.json && break
+            sleep 2
+          done
+          grep -q '"Asha"' state.json
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop
+        if: always()
+        run: docker compose down
